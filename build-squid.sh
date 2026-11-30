@@ -5,10 +5,9 @@ apt-get update && \
 apt-get -y --no-install-recommends install ca-certificates wget libtool-bin gpg dirmngr gpg-agent && \
 apt-get -y build-dep squid-openssl
 
-export CXXFLAGS="-O2 -s -march=x86-64-v3 -mtune=generic -pipe -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wno-error=deprecated-declarations"
+export CXXFLAGS="-O2 -s -march=x86-64-v3 -mtune=generic -pipe -fhardened -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstrict-flex-arrays=3 -fno-delete-null-pointer-checks -fno-strict-overflow -fno-strict-aliasing -fzero-call-used-regs=used-gpr -flto=auto -ffat-lto-objects -Wformat -Werror=format-security -Wno-error=deprecated-declarations -Wtrampolines -Wl,-Bsymbolic-functions -Wl,--as-needed -Wl,--no-copy-dt-needed-entries -Wl,-z,nodlopen -Wl,-z,noexecstack"
 export CFLAGS="$CXXFLAGS"
-export CPPFLAGS="-Wdate-time -D_FORTIFY_SOURCE=3"
-export LDFLAGS="-Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now"
+export CPPFLAGS="-Wdate-time"
 
 # https://github.com/squid-cache/squid/releases/download/SQUID_7_6/squid-7.6.tar.xz
 pkgver=$(echo "${VER_TAG}" | sed -e 's/SQUID_//' -e 's/_/./')
