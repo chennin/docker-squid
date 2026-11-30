@@ -5,7 +5,7 @@ apt-get update && \
 apt-get -y --no-install-recommends install ca-certificates wget libtool-bin gpg dirmngr gpg-agent && \
 apt-get -y build-dep squid-openssl
 
-export CXXFLAGS="-O2 -s -march=x86-64-v3 -mtune=generic -pipe -fhardened -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstrict-flex-arrays=3 -fno-delete-null-pointer-checks -fno-strict-overflow -fno-strict-aliasing -fzero-call-used-regs=used-gpr -flto=auto -ffat-lto-objects -Wformat -Werror=format-security -Wno-error=deprecated-declarations -Wtrampolines -Wl,-Bsymbolic-functions -Wl,--as-needed -Wl,--no-copy-dt-needed-entries -Wl,-z,nodlopen -Wl,-z,noexecstack"
+export CXXFLAGS="-O2 -s -march=x86-64-v3 -mtune=generic -pipe -fhardened -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fstrict-flex-arrays=3 -fno-delete-null-pointer-checks -fno-strict-overflow -fno-strict-aliasing -fzero-call-used-regs=used-gpr -flto=auto -ffat-lto-objects -Wformat -Werror=format-security -Wno-error=deprecated-declarations -Wtrampolines -Wl,-Bsymbolic-functions -Wl,--as-needed -Wl,--no-copy-dt-needed-entries -Wl,-z,nodlopen -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now"
 export CFLAGS="$CXXFLAGS"
 export CPPFLAGS="-Wdate-time"
 
