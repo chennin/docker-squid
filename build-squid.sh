@@ -51,10 +51,4 @@ cd squid && \
      --disable-strict-error-checking \
      --enable-wccpv2
 make -j"$(nproc)" && \
-make install && \
-mkdir -p /runtime-libs && \
-ldd "/opt/squid/sbin/squid" | grep -o '/[^ ]*' | grep -v local \
-       | sort -u > /tmp/libs.txt \
-    && test -s /tmp/libs.txt \
-    && xargs -a /tmp/libs.txt cp --parents -L -t /runtime-libs/ \
-    && find /runtime-libs -type f | sort
+make install
